@@ -48,8 +48,7 @@ Pick `<name>` from the tables below.
 
 |    | Cask | Description |
 |:--:|---|---|
-| 📋 | [`clipkeep`](Casks/clipkeep.rb) | Clipboard history in the menu bar with encrypted storage and secret detection ([repo](https://github.com/JtheGunner/clipkeep)) |
-| 📦 | [`clipknot`](Casks/clipknot.rb) | Clipboard history in the menu bar with encrypted storage and secret detection ([repo](https://github.com/JtheGunner/clipknot)) |
+| 📋 | [`clipknot`](Casks/clipknot.rb) | Clipboard history in the menu bar with encrypted storage and secret detection ([repo](https://github.com/JtheGunner/clipknot)) |
 | 🔌 | [`portwhy`](Casks/portwhy.rb) | Explains why a local port is taken and stops the cause after confirmation ([repo](https://github.com/JtheGunner/portwhy)) |
 
 <!-- casks:end -->
