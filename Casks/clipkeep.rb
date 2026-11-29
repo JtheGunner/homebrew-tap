@@ -17,6 +17,8 @@ cask "clipkeep" do
     strategy :github_latest
   end
 
+  deprecate! date: "2026-11-29", because: "was renamed to ClipKnot", replacement_cask: "clipknot"
+
   depends_on arch: :arm64
   depends_on macos: :sonoma
 
