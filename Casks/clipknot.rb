@@ -4,8 +4,8 @@
 cask "clipknot" do
   arch arm: "arm64"
 
-  version "0.3.0"
-  sha256 "4122168da5daa114a9db163d391eb80f1d00c778f63b1961e636a8861736eef3"
+  version "0.4.0"
+  sha256 "01f2acfe42fafc31152ed79d12105e9d6736a910f822b1c70467aa5358b08101"
 
   url "https://github.com/JtheGunner/clipknot/releases/download/v#{version}/ClipKnot-#{version}.zip"
   name "ClipKnot"
