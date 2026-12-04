@@ -5,24 +5,26 @@
 class Ticktack < Formula
   desc "Passive time tracker that turns git, shell and presence signals into reviewed YouTrack work items"
   homepage "https://github.com/JtheGunner/ticktack"
-  version "0.4.0"
+  version "0.5.0"
   license "MIT"
   depends_on :macos
 
   if Hardware::CPU.intel?
-    url "https://github.com/JtheGunner/ticktack/releases/download/v0.4.0/ticktack_0.4.0_darwin_amd64.tar.gz"
-    sha256 "539d584f8539018c0595fa11a9fae0957bc56a1e4f8ec9833e0cadf98968de22"
+    url "https://github.com/JtheGunner/ticktack/releases/download/v0.5.0/ticktack_0.5.0_darwin_amd64.tar.gz"
+    sha256 "5e4fd0b95e2fbdc2a591b614de7333c6a397330e281d155ae5c416b93013b173"
 
     define_method(:install) do
       bin.install "ticktack"
+      generate_completions_from_executable(bin/"ticktack", "completion")
     end
   end
   if Hardware::CPU.arm?
-    url "https://github.com/JtheGunner/ticktack/releases/download/v0.4.0/ticktack_0.4.0_darwin_arm64.tar.gz"
-    sha256 "5980306ad7e0d815c8d5e1055f08bbfdc851c1b73fe9f325e2c1d8255f8bcbc4"
+    url "https://github.com/JtheGunner/ticktack/releases/download/v0.5.0/ticktack_0.5.0_darwin_arm64.tar.gz"
+    sha256 "6b947b096bca28e323d598cb7066d884eb019bc81e81c9fbbb52d58613c9d5a9"
 
     define_method(:install) do
       bin.install "ticktack"
+      generate_completions_from_executable(bin/"ticktack", "completion")
     end
   end
 
