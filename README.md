@@ -49,7 +49,7 @@ Pick `<name>` from the tables below.
 |    | Cask | Description |
 |:--:|---|---|
 | 📋 | [`clipknot`](Casks/clipknot.rb) | Clipboard history in the menu bar with encrypted storage and secret detection ([repo](https://github.com/JtheGunner/clipknot)) |
-| 🔌 | [`portwhy`](Casks/portwhy.rb) | Explains why a local port is taken and stops the cause after confirmation ([repo](https://github.com/JtheGunner/portwhy)) |
+| <img src="https://raw.githubusercontent.com/JtheGunner/portwhy/main/assets/logo/mark-small.svg" width="20" alt=""> | [`portwhy`](Casks/portwhy.rb) | Explains why a local port is taken and stops the cause after confirmation ([repo](https://github.com/JtheGunner/portwhy)) |
 
 <!-- casks:end -->
 
