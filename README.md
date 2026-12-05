@@ -35,7 +35,7 @@ Pick `<name>` from the tables below.
 
 |    | Formula | Description |
 |:--:|---|---|
-| 🐚 | [`omnishell`](Formula/omnishell.rb) | Modular, declarative terminal configuration for macOS and Linux ([repo](https://github.com/JtheGunner/omnishell)) |
+| <img src="https://raw.githubusercontent.com/JtheGunner/omnishell/main/docs/assets/logo/omnishell-logo-small.svg" width="20" alt=""> | [`omnishell`](Formula/omnishell.rb) | Modular, declarative terminal configuration for macOS and Linux ([repo](https://github.com/JtheGunner/omnishell)) |
 | <img src="https://raw.githubusercontent.com/JtheGunner/ticktack/main/assets/logo/mark-small.svg" width="20" alt=""> | [`ticktack`](Formula/ticktack.rb) | Passive time tracker that turns git, shell and presence signals into reviewed YouTrack work items ([repo](https://github.com/JtheGunner/ticktack)) |
 
 <!-- formulae:end -->
