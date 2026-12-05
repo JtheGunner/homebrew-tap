@@ -1,5 +1,5 @@
 # <name> <emoji or image URL> — icon shown in the README tables; unlisted entries get 📦
 omnishell 🐚
-clipknot 📋
+clipknot https://raw.githubusercontent.com/JtheGunner/clipknot/main/assets/logo/clipknot-icon-small.svg
 portwhy 🔌
 ticktack https://raw.githubusercontent.com/JtheGunner/ticktack/main/assets/logo/mark-small.svg
