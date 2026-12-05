@@ -5,13 +5,13 @@
 class Ticktack < Formula
   desc "Passive time tracker that turns git, shell and presence signals into reviewed YouTrack work items"
   homepage "https://github.com/JtheGunner/ticktack"
-  version "0.5.0"
+  version "0.6.0"
   license "MIT"
   depends_on :macos
 
   if Hardware::CPU.intel?
-    url "https://github.com/JtheGunner/ticktack/releases/download/v0.5.0/ticktack_0.5.0_darwin_amd64.tar.gz"
-    sha256 "5e4fd0b95e2fbdc2a591b614de7333c6a397330e281d155ae5c416b93013b173"
+    url "https://github.com/JtheGunner/ticktack/releases/download/v0.6.0/ticktack_0.6.0_darwin_amd64.tar.gz"
+    sha256 "8281b53f40425532553425f4dacb11bb90662a9e6be52903b74b8779cec0672f"
 
     define_method(:install) do
       bin.install "ticktack"
@@ -19,13 +19,40 @@ class Ticktack < Formula
     end
   end
   if Hardware::CPU.arm?
-    url "https://github.com/JtheGunner/ticktack/releases/download/v0.5.0/ticktack_0.5.0_darwin_arm64.tar.gz"
-    sha256 "6b947b096bca28e323d598cb7066d884eb019bc81e81c9fbbb52d58613c9d5a9"
+    url "https://github.com/JtheGunner/ticktack/releases/download/v0.6.0/ticktack_0.6.0_darwin_arm64.tar.gz"
+    sha256 "d7a352fedc00e0dc8abe65bfd499df46882796d15f4e16421bdc1c34a4ecd2c8"
 
     define_method(:install) do
       bin.install "ticktack"
       generate_completions_from_executable(bin/"ticktack", "completion")
     end
+  end
+
+  def caveats
+    home = Dir.home
+    alias_lines = ["alias tt=ticktack", "alias tt ticktack"]
+    rc_files = %w[.zshrc .bashrc .bash_profile .bash_login .profile .config/fish/config.fish]
+    has_alias = rc_files.any? do |name|
+      path = File.join(home, name)
+      # Read as bytes: a startup file need not be valid UTF-8.
+      File.file?(path) && File.binread(path).each_line.any? { |line| alias_lines.include?(line.strip) }
+    rescue SystemCallError
+      false
+    end
+    commands = has_alias ? "Commands:          ticktack, tt (alias)" : "Command:           ticktack"
+    text = <<~EOS
+      Quick start:
+        ticktack doctor    checks the setup and names fixes
+        Config file:       ~/.config/ticktack/config.toml
+        #{commands}
+    EOS
+    agents = File.join(home, "Library/LaunchAgents")
+    if !File.exist?(File.join(agents, "dev.ticktack.agent.plist"))
+      text += "Run `ticktack init` to finish the setup.\n"
+    elsif !File.exist?(File.join(agents, "dev.ticktack.updater.plist"))
+      text += "Run `ticktack init` once, so that upgrades apply themselves.\n"
+    end
+    text
   end
 
   test do
