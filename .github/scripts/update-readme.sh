@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Regenerates the Formulae and Casks tables in README.md from the files in
 # Formula/ and Casks/. Name, description and homepage come from each file;
-# icons come from .github/tap-icons.txt ("<name> <emoji>" per line).
+# icons come from .github/tap-icons.txt ("<name> <emoji or image URL>" per line).
 set -euo pipefail
 
 cd "$(dirname "$0")/../.."
@@ -12,6 +12,11 @@ readonly ICONS_FILE=".github/tap-icons.txt"
 icon_for() {
   local icon
   icon=$(awk -v name="$1" '$1 == name { print $2; exit }' "$ICONS_FILE")
+  # A URL is a logo image, anything else is printed as it stands.
+  if [[ $icon == https://* ]]; then
+    printf '<img src="%s" width="20" alt="">' "$icon"
+    return
+  fi
   printf '%s' "${icon:-$DEFAULT_ICON}"
 }
 
