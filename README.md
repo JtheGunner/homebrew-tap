@@ -35,7 +35,7 @@ Pick `<name>` from the tables below.
 
 |    | Formula | Description |
 |:--:|---|---|
-| 🐚 | [`omnishell`](Formula/omnishell.rb) | Modular, declarative terminal configuration for macOS and Linux ([repo](https://github.com/JtheGunner/omnishell)) |
+| <img src="https://raw.githubusercontent.com/JtheGunner/omnishell/main/docs/assets/logo/omnishell-logo-small.svg" width="20" alt=""> | [`omnishell`](Formula/omnishell.rb) | Modular, declarative terminal configuration for macOS and Linux ([repo](https://github.com/JtheGunner/omnishell)) |
 | <img src="https://raw.githubusercontent.com/JtheGunner/ticktack/main/assets/logo/mark-small.svg" width="20" alt=""> | [`ticktack`](Formula/ticktack.rb) | Passive time tracker that turns git, shell and presence signals into reviewed YouTrack work items ([repo](https://github.com/JtheGunner/ticktack)) |
 
 <!-- formulae:end -->
@@ -49,7 +49,7 @@ Pick `<name>` from the tables below.
 |    | Cask | Description |
 |:--:|---|---|
 | <img src="https://raw.githubusercontent.com/JtheGunner/clipknot/main/assets/logo/clipknot-icon-small.svg" width="20" alt=""> | [`clipknot`](Casks/clipknot.rb) | Clipboard history in the menu bar with encrypted storage and secret detection ([repo](https://github.com/JtheGunner/clipknot)) |
-| 🔌 | [`portwhy`](Casks/portwhy.rb) | Explains why a local port is taken and stops the cause after confirmation ([repo](https://github.com/JtheGunner/portwhy)) |
+| <img src="https://raw.githubusercontent.com/JtheGunner/portwhy/main/assets/logo/mark-small.svg" width="20" alt=""> | [`portwhy`](Casks/portwhy.rb) | Explains why a local port is taken and stops the cause after confirmation ([repo](https://github.com/JtheGunner/portwhy)) |
 
 <!-- casks:end -->
 
