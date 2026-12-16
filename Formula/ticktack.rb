@@ -5,25 +5,27 @@
 class Ticktack < Formula
   desc "Passive time tracker that turns git, shell and presence signals into reviewed YouTrack work items"
   homepage "https://github.com/JtheGunner/ticktack"
-  version "0.7.0"
+  version "0.8.0"
   license "MIT"
   depends_on :macos
 
   if Hardware::CPU.intel?
-    url "https://github.com/JtheGunner/ticktack/releases/download/v0.7.0/ticktack_0.7.0_darwin_amd64.tar.gz"
-    sha256 "d3f1438044ddaf8b7befaaafbead7ae10dacc2ddcc40e0e2d3c42f4a96f4fdf7"
+    url "https://github.com/JtheGunner/ticktack/releases/download/v0.8.0/ticktack_0.8.0_darwin_amd64.tar.gz"
+    sha256 "64f64184b3d8adc3674758cb95f5276098d2e24ea20adc30b1995a05967e1c3c"
 
     define_method(:install) do
-      bin.install "ticktack"
+      prefix.install "ticktack.app"
+      bin.install_symlink prefix/"ticktack.app/Contents/MacOS/ticktack"
       generate_completions_from_executable(bin/"ticktack", "completion")
     end
   end
   if Hardware::CPU.arm?
-    url "https://github.com/JtheGunner/ticktack/releases/download/v0.7.0/ticktack_0.7.0_darwin_arm64.tar.gz"
-    sha256 "5b4317c553e14d6106b2b8ce630d3b105acd10476666c72ff1149e72430e0627"
+    url "https://github.com/JtheGunner/ticktack/releases/download/v0.8.0/ticktack_0.8.0_darwin_arm64.tar.gz"
+    sha256 "bbf3f4ae46726a95d20faf4d2eb84d83a0802a13842241a6e42b37a47b5e293d"
 
     define_method(:install) do
-      bin.install "ticktack"
+      prefix.install "ticktack.app"
+      bin.install_symlink prefix/"ticktack.app/Contents/MacOS/ticktack"
       generate_completions_from_executable(bin/"ticktack", "completion")
     end
   end
@@ -49,8 +51,22 @@ class Ticktack < Formula
     agents = File.join(home, "Library/LaunchAgents")
     if !File.exist?(File.join(agents, "dev.ticktack.agent.plist"))
       text += "Run `ticktack init` to finish the setup.\n"
-    elsif !File.exist?(File.join(agents, "dev.ticktack.updater.plist"))
-      text += "Run `ticktack init` once, so that upgrades apply themselves.\n"
+    else
+      unless File.exist?(File.join(agents, "dev.ticktack.updater.plist"))
+        text += "Run `ticktack init` once, so that upgrades apply themselves.\n"
+      end
+      # Until the update job has run, the agent still names the bare binary
+      # of an older release, whose permission the app bundle does not get.
+      agent = File.join(agents, "dev.ticktack.agent.plist")
+      bundled = begin
+        File.binread(agent).include?("ticktack.app/Contents/MacOS")
+      rescue SystemCallError
+        true
+      end
+      unless bundled
+        text += "Window-title hints need the Accessibility permission once more " \
+                "after this upgrade; later upgrades keep it.\n"
+      end
     end
     text
   end
