@@ -5,12 +5,12 @@
 class Omnishell < Formula
   desc "Modular, declarative terminal configuration for macOS and Linux"
   homepage "https://github.com/JtheGunner/omnishell"
-  version "0.12.0"
+  version "0.12.1"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/JtheGunner/omnishell/releases/download/v0.12.0/omnishell_darwin_amd64.tar.gz"
-      sha256 "1f04e1e4f0b7d31cb4d02ae055c60ad30fa3250cad14250c25827822cde250db"
+      url "https://github.com/JtheGunner/omnishell/releases/download/v0.12.1/omnishell_darwin_amd64.tar.gz"
+      sha256 "5573d2e588a75759cad1293a0434eb0c7b52f482cec28548cd5100cdbe326fac"
 
       define_method(:install) do
         bin.install "omnishell"
@@ -20,8 +20,8 @@ class Omnishell < Formula
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/JtheGunner/omnishell/releases/download/v0.12.0/omnishell_darwin_arm64.tar.gz"
-      sha256 "9dbc7c0e7ae6b724789baf4ad387161b357f5e624aca9a11ee80f76fcaa83ab4"
+      url "https://github.com/JtheGunner/omnishell/releases/download/v0.12.1/omnishell_darwin_arm64.tar.gz"
+      sha256 "e9e5a1c9df676369fa8c9a49e5d5fdb53755bf911e89d68c4e62aaca95eab488"
 
       define_method(:install) do
         bin.install "omnishell"
@@ -34,8 +34,8 @@ class Omnishell < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/JtheGunner/omnishell/releases/download/v0.12.0/omnishell_linux_amd64.tar.gz"
-      sha256 "d1d144b746f75be2d5efd1e0aff77f4f8662bf2c04841e3ce96cf0310598b387"
+      url "https://github.com/JtheGunner/omnishell/releases/download/v0.12.1/omnishell_linux_amd64.tar.gz"
+      sha256 "e8ebfad5f2b96cdd5a35e05800ec9fdf980438bf0d707b3540e3803141fa55d9"
       define_method(:install) do
         bin.install "omnishell"
         bash_completion.install "completions/omnishell.bash" => "omnishell"
@@ -44,8 +44,8 @@ class Omnishell < Formula
       end
     end
     if Hardware::CPU.arm? && !Hardware::CPU.is_64_bit?
-      url "https://github.com/JtheGunner/omnishell/releases/download/v0.12.0/omnishell_linux_armv6.tar.gz"
-      sha256 "9358f3d55660af3e5022c501dda37b90edd3be4a31d8038b8762b13dce852899"
+      url "https://github.com/JtheGunner/omnishell/releases/download/v0.12.1/omnishell_linux_armv6.tar.gz"
+      sha256 "9be7012f68c7058272128ecc63fdadc611f19f6256faff6ca0c05a784fd52132"
       define_method(:install) do
         bin.install "omnishell"
         bash_completion.install "completions/omnishell.bash" => "omnishell"
@@ -54,8 +54,8 @@ class Omnishell < Formula
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/JtheGunner/omnishell/releases/download/v0.12.0/omnishell_linux_arm64.tar.gz"
-      sha256 "eef41e31453c1e0b4efd1c9c4712a827464e58f7db8ef5ea89d5a86645d3b14c"
+      url "https://github.com/JtheGunner/omnishell/releases/download/v0.12.1/omnishell_linux_arm64.tar.gz"
+      sha256 "46d32cda87614a8acbf8d3fd7a3a69b474728c6835ea4c2129d9d21f09363e22"
       define_method(:install) do
         bin.install "omnishell"
         bash_completion.install "completions/omnishell.bash" => "omnishell"
